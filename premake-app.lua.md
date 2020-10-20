@@ -11,5 +11,5 @@ globalApp.premakeWorkspace(WorkspaceName, Platforms, Configurations, StartProjec
 ```WorkspaceName``` = ```string``` - The name of the workspace.<br>
 ```Platforms``` = ```table of string``` - The platforms the workspace will have (Default: ```utils.get_platforms()``` from module ```premake/utils```.<br>
 ```Configurations``` = ```table of string``` - The configurations the workspace will have (Default: ```{ "Debug", "Release" }```.<br>
-```StartProject``` = ```App``` - The startup app for the workspace.
+```StartProject``` = ```App``` - The startup app for the workspace.<br>
 ```Verbose``` = ```boolean``` - Should the function be verbose.
