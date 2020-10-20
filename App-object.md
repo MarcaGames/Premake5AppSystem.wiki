@@ -34,13 +34,14 @@
 ## app
 ### Syntax:
 ```lua
-local currentPath = ...
+local currentPath, verbose = ...
 local globalApp = require("premake/app")
-local app = globalApp.app(name, currentPath)
+local app = globalApp.app(name, currentPath, verbose)
 ```
 ### Parameters:<br>
 ```name``` = ```string``` - The name of the app.<br>
-```currentPath``` = ```string``` - The current local path of the app.
+```currentPath``` = ```string``` - The current local path of the app.<br>
+```verbose``` = ```boolean``` - Should the function be verbose.
 ### Return values:
 ```App``` - It returns the newly created app.
 
@@ -48,34 +49,38 @@ local app = globalApp.app(name, currentPath)
 ### Syntax:
 ```lua
 local globalApp = require("premake/app")
-local app = globalApp.local_app()
+local app = globalApp.local_app(verbose)
 ```
+### Parameters:
+```Verbose``` = ```boolean``` - Should the function be verbose
 ### Return values:
 ```App``` - It returns the app from ```premakeApp.lua```.
 
 ## third_party_app
 ### Syntax:
 ```lua
-local currentPath = ...
+local currentPath, verbose = ...
 local globalApp = require("premake/app")
-local app = globalApp.third_party_app(name, currentPath)
+local app = globalApp.third_party_app(name, currentPath, verbose)
 ```
 ### Parameters:
 ```name``` = ```string``` - The name of the app.<br>
-```currentPath``` = ```string``` - The current local path of the app.
+```currentPath``` = ```string``` - The current local path of the app.<br>
+```verbose``` = ```boolean``` - Should the function be verbose.
 ### Return values:
 ```App``` - It returns the app at ```Third_Party/{name}/premakeApp.lua```.
 
 ## third_party_library
 ### Syntax:
 ```lua
-local currentPath = ...
+local currentPath, verbose = ...
 local globalApp = require("premake/app")
-local app = globalApp.third_party_library(name, currentPath)
+local app = globalApp.third_party_library(name, currentPath, verbose)
 ```
 ### Parameters:
 ```name``` = ```string``` - The name of the library.<br>
-```currentPath``` = ```string``` - The current local path of the app.
+```currentPath``` = ```string``` - The current local path of the app.<br>
+```verbose``` = ```boolean``` - Should the function be verbose.
 ### Return values:
 ```App``` - It returns the library at ```Third_Party/{name}.lua```.
 
@@ -83,18 +88,20 @@ local app = globalApp.third_party_library(name, currentPath)
 ### Syntax:
 ```lua
 local globalApp = require("premake/app")
-globalApp.addDependency(app, dependency)
+globalApp.addDependency(app, dependency, verbose)
 ```
 ### Parameters:
 ```app``` = ```App``` - The app to add the dependency to.<br>
-```dependency``` = ```App``` - The dependency to add to the app.
+```dependency``` = ```App``` - The dependency to add to the app.<br>
+```verbose``` = ```boolean``` - Should the function be verbose.
 
 ## addState
 ### Syntax:
 ```lua
 local globalApp = require("premake/app")
-globalApp.addState(app, state)
+globalApp.addState(app, state, verbose)
 ```
 ### Parameters:
 ```app``` = ```App``` - The app to add the state to.<br>
-```state``` = ```State``` - The state to add to the app.
+```state``` = ```State``` - The state to add to the app.<br>
+```verbose``` = ```boolean``` - Should the function be verbose.
