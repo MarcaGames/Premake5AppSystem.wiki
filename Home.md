@@ -1,5 +1,13 @@
 Welcome to the Premake5AppSystem wiki!
 
+I recommend looking through the examples in this repository.<br>
+- `premakeApp.lua`
+- `Third_Party/SubLib.lua`
+- `Third_Party/SubApp/premakeApp.lua`
+
+To see how to use some of the features.<br>
+I also recommend looking through the `premake/app.lua` and `premake/utils.lua` files to see how it works, and it has some extra comments for the functions.
+
 ## premake5.lua
 To make premake work you have to do this in the `premake5.lua` file<br>
 There's an example and comments in the included `premake5.lua` file
