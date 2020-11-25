@@ -1,43 +1,41 @@
 Welcome to the Premake5AppSystem wiki!
 
 ## premake5.lua
-To make premake work you have to do this in the ```premake5.lua``` file
+To make premake work you have to do this in the `premake5.lua` file<br>
+There's an example and comments in the included `premake5.lua` file
 ```lua
-local globalApp = require("premake/app")
-local WorkspaceName = "Workspace" -- Has to be a string
-local Platforms = { "x64" } -- Has to be a table of strings default is utils.get_platforms() from premake/utils module
-local Configurations = { "Debug", "Release" } -- Has to be a table of strings
-local StartupApp = globalApp.local_app() -- Has to be this to load app from premakeApp.lua
-local Verbose = false -- Should this system be verbose when doing stuff
-globalApp.premakeWorkspace(WorkspaceName, Platforms, Configurations, StartupApp, Verbose)
+APP = require("premake/app")
+UTILS = require("premake/utils")
+
+UTILS.AddPlatforms()
+UTILS.AddConfigurations()
+
+local app = APP.GetLocalAPP()
+APP.SetStartApp(app)
+
+APP.PremakeWorkspace()
 ```
 
-## premakeApp.lua or Third_Party/[Lib_Name].lua
-To create an app do this
+## premakeApp.lua or APP.thirdPartyFolder .. [Lib_Name].lua
+To create an app do this, you can alternatively return an array.<br>
+Though if you plan on having multiple apps in the file you should return an array from the beginning so others won't have to make changes.
 ```lua
--- Has to be here for nesting of projects to work properly
-local currentPath, verbose = ...
-
-local globalApp = require("premake/app")
-
 -- "App" can be replaced with any name for the app
-local app = globalApp.app("App", currentPath, verbose)
-
+local app = APP.GetOrCreateApp("App")
 return app
+-- or
+return { app }
 ```
-To make the app include another app do this
+To make the app include another app do either one of these functions
 ```lua
--- "SubApp" needs to be the name of the app in Third_Party/ folder, but subApp can be any variable name you desire
-local subApp = globalApp.third_party_app("SubApp", currentPath, verbose)
+local thirdPartyApp = APP.GetThirdPartyApp("ThirdPartyApp")          -- Loads an app at 'APP.thirdPartyFolder .. "ThirdPartyApp/premakeApp.lua"'
+local thirdPartyLib = APP.GetThirdPartyLibrary("ThirdPartyLib")      -- Loads an app at 'APP.thirdPartyFolder .. "ThirdPartyLib.lua"'
+local customPathedApp = APP.GetApp("CustomPath/CustomPathedApp")     -- Loads an app at '"CustomPath/CustomPathedLib/premakeApp.lua"'
+local customPathedLib = APP.GetLibrary("CustomPath/CustomPathedLib") -- Loads an app at '"CustomPath/CustomPathedLib.lua"'
 
---Then to add subApp to the project app
-globalApp.addDependency(app, subApp, verbose)
-```
-To make the app include a library do this
-```lua
--- "SubLib" needs to be the name of the library in Third_Party/ folder, but subLib can be any variable name you desire
-local subLib = globalApp.third_party_library("SubLib", currentPath, verbose)
-
---Then to add subLib to the project app
-globalApp.addDependency(app, subApp, verbose)
+-- Then add it as a dependency for app (that you have created in the main premakeApp.lua file)
+app.AddDependency(thirdPartyApp)
+app.AddDependency(thirdPartyLib)
+app.AddDependency(customPathedApp)
+app.AddDependency(customPathedLib)
 ```
