@@ -1,107 +1,84 @@
 # Structure
 ```lua
 {
-  -- The name of the app
-  name = "",
-  -- The path to the app
-  currentPath = "",
-  -- Table of app dependencies
-  dependencies = {},
-  -- The group this app is part of
-  group = "Libs",
-  -- The location of the ide project files
-  location = "Build/%{_ACTION}",
-  -- The path where intermediate files end up at
-  objectDir = "Output/" .. name .. "/Obj/",
-  -- The path where the output files end up at
-  targetDir = "Output/" .. name .. "/Bin/",
-  -- The include path of the app
-  includeDir = name .. "/Include/",
-  -- The source path of the app
-  sourceDir = name .. "/Source/",
-  -- The resource path of the app
-  resourceDir = name .. "/Assets/",
-  -- The path to where to run the project from
-  debugDir = name .. "/Run/",
-  -- The warning level of the app
-  warnings = "Default",
-  -- Table of state objects
-  states = {}
+  name = name,                                                -- The name of the app
+  group = string.sub(GLOBALS.currentPath, 1, -2),             -- The group this app is part of
+  group = string.sub(group, 1, string.find(group, "/[^/]*$"))
+  currentPath = GLOBALS.currentPath,                          -- Path to the app
+  location = name .. "/",                                     -- The location of the project files
+  objectDir = "Output/" .. name .. "/Obj/",                   -- The path where intermediate files end up at
+  outputDir = "Output/" .. name .. "/Bin/",                   -- The path where binary files end up at
+  libraryDir = "Output/" .. name .. "/Lib/",                  -- The path where library files end up at
+  includeDir = name .. APP.includeFolder,                     -- The include path of the app
+  sourceDir = name .. APP.sourceFolder,                       -- The source path of the app
+  resourceDir = name .. APP.debugFolder .. "assets/",         -- The resource path of the app
+  debugDir = name .. APP.debugFolder,                         -- The path to where to run the project from
+  cppDialect = "C++17",                                       -- The C++ version
+  rtti = "Off",                                               -- Should Runtime-Type Information be available in the app
+  exceptionHandling = "On",                                   -- Should the app be able to handle exceptions using C++ exception handling
+  warnings = "Default",                                       -- The warning level of the app
+  dependencies = {},                                          -- table of app's
+  states = {},                                                -- Table of state objects
+  flags = { "MultiProcessorCompile" }                         -- Table of flags
 }
 ```
 
 # Functions
-## app
+## ToString
 ### Syntax:
 ```lua
-local currentPath, verbose = ...
-local globalApp = require("premake/app")
-local app = globalApp.app(name, currentPath, verbose)
+local string = app.ToString()
 ```
-### Parameters:<br>
-```name``` = ```string``` - The name of the app.<br>
-```currentPath``` = ```string``` - The current local path of the app.<br>
-```verbose``` = ```boolean``` - Should the function be verbose.
 ### Return values:
-```App``` - It returns the newly created app.
+`string` = `string` - It returns a debug string for the app.
 
-## local_app
+## AddFlag
 ### Syntax:
 ```lua
-local globalApp = require("premake/app")
-local app = globalApp.local_app(verbose)
+app.AddFlag(flag)
 ```
 ### Parameters:
-```Verbose``` = ```boolean``` - Should the function be verbose
+`flag` = `string` - The flag to be added.
+
+## GetLocalFilePath
+### Syntax:
+```lua
+local path = app.GetLocalFilePath(file)
+```
+### Parameters:
+`file` = `string` - The file to get the local file path of.
 ### Return values:
-```App``` - It returns the app from ```premakeApp.lua```.
+`path` = `string` - The local file path of the file.
 
-## third_party_app
+## AddFile
 ### Syntax:
 ```lua
-local currentPath, verbose = ...
-local globalApp = require("premake/app")
-local app = globalApp.third_party_app(name, currentPath, verbose)
+app.AddFile(file)
 ```
 ### Parameters:
-```name``` = ```string``` - The name of the app.<br>
-```currentPath``` = ```string``` - The current local path of the app.<br>
-```verbose``` = ```boolean``` - Should the function be verbose.
-### Return values:
-```App``` - It returns the app at ```Third_Party/{name}/premakeApp.lua```.
+`file` = `string` - The local file to be included
 
-## third_party_library
+## AddDependency
 ### Syntax:
 ```lua
-local currentPath, verbose = ...
-local globalApp = require("premake/app")
-local app = globalApp.third_party_library(name, currentPath, verbose)
+app.AddDependency(dependency)
 ```
 ### Parameters:
-```name``` = ```string``` - The name of the library.<br>
-```currentPath``` = ```string``` - The current local path of the app.<br>
-```verbose``` = ```boolean``` - Should the function be verbose.
-### Return values:
-```App``` - It returns the library at ```Third_Party/{name}.lua```.
+`dependency` = `app` - The dependency to add to this app
 
-## addDependency
+## AddState
 ### Syntax:
 ```lua
-local globalApp = require("premake/app")
-globalApp.addDependency(app, dependency, verbose)
+app.AddState(filter, func)
 ```
 ### Parameters:
-```app``` = ```App``` - The app to add the dependency to.<br>
-```dependency``` = ```App``` - The dependency to add to the app.<br>
-```verbose``` = ```boolean``` - Should the function be verbose.
+`filter` = `string` or `table of strings` - The filter of the state<br>
+`func` = `function` - The function to call
 
-## addState
+## GetAllIncludedDirectories
 ### Syntax:
 ```lua
-local globalApp = require("premake/app")
-globalApp.addState(app, state, verbose)
+app.GetAllIncludedDirectories(includeDirs)
 ```
 ### Parameters:
-```app``` = ```App``` - The app to add the state to.<br>
-```state``` = ```State``` - The state to add to the app.<br>
-```verbose``` = ```boolean``` - Should the function be verbose.
+`includeDirs` = `table of strings` - A table to add the directories to
