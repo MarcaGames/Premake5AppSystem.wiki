@@ -1,10 +1,13 @@
 # Functions
 
-## get_platform
+## UTILS.AddPlatforms
 ### Syntax:
 ```lua
-local utils = require("premake/utils")
-local platforms = utils.get_platforms()
+UTILS.AddPlatforms()
 ```
-### Return values:
-```Platforms``` = ```table of strigs``` - The function returns some platforms for you depending on your system.
+
+## UTILS.AddConfigurations
+### Syntax:
+```lua
+UTILS.AddConfigurations()
+```
