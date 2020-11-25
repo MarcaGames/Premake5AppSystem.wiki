@@ -1,9 +1,7 @@
 # Structure
 ```lua
 {
-  -- The filter for the state. Can be either a string or table of strings
-  filter = "" or {},
-  -- The function to run when the filter is good
-  premakeState = function() end
+  filter = "" or {}, -- The filter for the state. Can either be a string or a table of strings
+  func = function() end -- The function to run for the filter
 }
 ```
